@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Novix Play — descubra e organize suas músicas.">
+  <title>Novix Play</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Novix Play início">
+        <span class="brand-mark">♫</span><span>NOVIX <b>PLAY</b></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button class="nav-link active" data-view="home"><span>⌂</span> Início</button>
+        <button class="nav-link" data-view="search"><span>⌕</span> Buscar</button>
+        <button class="nav-link" data-view="library"><span>▤</span> Sua biblioteca</button>
+        <button class="nav-link" data-view="favorites"><span>♡</span> Favoritas</button>
+      </nav>
+      <div class="sidebar-section">
+        <div class="section-heading"><span>SUAS PLAYLISTS</span><button id="new-playlist" title="Criar playlist">＋</button></div>
+        <div id="playlist-list" class="playlist-list"><p class="muted small">Suas playlists aparecerão aqui.</p></div>
+      </div>
+      <div class="sidebar-note">
+        <strong>Sua música, do seu jeito.</strong>
+        <p>Adicione arquivos de áudio do seu dispositivo para começar a ouvir.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="history-buttons"><button aria-label="Voltar" id="back">‹</button><button aria-label="Avançar" id="forward">›</button></div>
+        <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="O que você quer ouvir?" autocomplete="off"></label>
+        <button class="upload-button" id="upload-trigger">＋ <span>Adicionar músicas</span></button>
+        <input id="file-input" type="file" accept="audio/*" multiple hidden>
+      </header>
+
+      <section id="home-view" class="view">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">BEM-VINDO AO SEU UNIVERSO MUSICAL</p>
+            <h1>A trilha sonora<br>é <span>sua.</span></h1>
+            <p>Organize suas músicas, monte playlists e curta seus sons favoritos em um só lugar.</p>
+            <button class="primary-button" id="hero-upload">＋ Adicionar minhas músicas</button>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="disc">♫</div><span class="floating-note note-one">♪</span><span class="floating-note note-two">♫</span></div>
+        </div>
+        <div class="content-section">
+          <div class="section-title"><div><p class="eyebrow">EXPLORE</p><h2>Ritmos e estilos</h2></div></div>
+          <div class="genre-grid" id="genre-grid">
+            <button class="genre-card g1" data-genre="Pop">Pop <span>♫</span></button>
+            <button class="genre-card g2" data-genre="Rock">Rock <span>♬</span></button>
+            <button class="genre-card g3" data-genre="Sertanejo">Sertanejo <span>♩</span></button>
+            <button class="genre-card g4" data-genre="Funk">Funk <span>♫</span></button>
+            <button class="genre-card g5" data-genre="Gospel">Gospel <span>♬</span></button>
+            <button class="genre-card g6" data-genre="Eletrônica">Eletrônica <span>♩</span></button>
+            <button class="genre-card g7" data-genre="Samba e Pagode">Samba e Pagode <span>♫</span></button>
+            <button class="genre-card g8" data-genre="Rap e Hip-hop">Rap e Hip-hop <span>♬</span></button>
+          </div>
+        </div>
+        <div class="content-section">
+          <div class="section-title"><div><p class="eyebrow">SUA COLEÇÃO</p><h2>Adicionadas recentemente</h2></div><button class="text-button" data-goto="library">Ver biblioteca →</button></div>
+          <div id="recent-tracks" class="track-list"></div>
+        </div>
+      </section>
+
+      <section id="search-view" class="view hidden">
+        <div class="page-heading"><p class="eyebrow">ENCONTRE SEU SOM</p><h1>Buscar</h1><p>Pesquise nas músicas que você adicionou à sua biblioteca.</p></div>
+        <label class="large-search"><span>⌕</span><input id="search-input-large" type="search" placeholder="Digite o nome da música ou artista..."></label>
+        <div id="search-results" class="track-list"></div>
+      </section>
+
+      <section id="library-view" class="view hidden">
+        <div class="page-heading"><p class="eyebrow">TUDO NO MESMO LUGAR</p><h1>Sua biblioteca</h1><p>Seus arquivos de áudio adicionados neste navegador.</p></div>
+        <div class="library-toolbar"><span id="library-count">0 músicas</span><button class="secondary-button" id="library-upload">＋ Adicionar músicas</button></div>
+        <div id="library-tracks" class="track-list"></div>
+      </section>
+
+      <section id="favorites-view" class="view hidden">
+        <div class="page-heading"><p class="eyebrow">SEUS DESTAQUES</p><h1>♡ Favoritas</h1><p>As músicas que você marcou com coração.</p></div>
+        <div id="favorite-tracks" class="track-list"></div>
+      </section>
+
+      <section id="playlist-view" class="view hidden">
+        <div class="page-heading"><p class="eyebrow">SUA PLAYLIST</p><h1 id="playlist-title">Playlist</h1><p id="playlist-description">Suas músicas selecionadas.</p></div>
+        <div class="library-toolbar"><span id="playlist-count">0 músicas</span><button class="secondary-button" id="add-to-playlist">＋ Adicionar músicas</button></div>
+        <div id="playlist-tracks" class="track-list"></div>
+      </section>
+      <footer>Novix Play <span>•</span> Um espaço para sua música.</footer>
+    </main>
+  </div>
+
+  <section class="player" aria-label="Reprodutor de música">
+    <div class="now-playing">
+      <div class="cover-mini" id="current-cover">♫</div>
+      <div class="now-text"><strong id="current-title">Nenhuma música selecionada</strong><span id="current-artist">Adicione seus arquivos de áudio</span></div>
+      <button class="heart-button" id="current-favorite" title="Favoritar música">♡</button>
+    </div>
+    <div class="player-center">
+      <div class="player-controls">
+        <button id="shuffle-button" title="Ordem aleatória">⤨</button><button id="previous-button" title="Anterior">▮◀</button>
+        <button class="play-button" id="play-button" title="Reproduzir">▶</button><button id="next-button" title="Próxima">▶▮</button><button id="repeat-button" title="Repetir">↻</button>
+      </div>
+      <div class="progress-row"><span id="current-time">0:00</span><input id="progress" type="range" min="0" max="100" value="0"><span id="duration">0:00</span></div>
+    </div>
+    <div class="volume-area"><span>◖</span><input id="volume" type="range" min="0" max="1" step="0.01" value="0.8"></div>
+  </section>
+  <audio id="audio" preload="metadata"></audio>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
